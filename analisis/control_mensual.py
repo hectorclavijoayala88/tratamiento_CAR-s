@@ -330,8 +330,12 @@ def generar(universo, matrices, eqd, salida, cambios=None, sin_clasificar=None):
     for k, v in sorted(eqd.get("cargos_obsoletos_a_eliminar", {}).items()):
         eq.append([v.get("matriz", ""), k, "(no existe)", "", "Cargo obsoleto",
                    v.get("estado", ""), v.get("accion", "")])
+    for k, v in sorted(eqd.get("hallazgos_documentales", {}).items()):
+        eq.append([v.get("matriz", ""), k, "(no aplica)", "", v.get("tipo", "Hallazgo documental"),
+                   v.get("estado", ""), v.get("accion", "")])
     # puestos evaluados que este mes no encuentran cargo en el head count
-    ya = {norm(k) for k in list(eqd.get("equivalencias", {})) +
+    ya = {norm(k) for k in list(eqd.get("hallazgos_documentales", {})) +
+                          list(eqd.get("equivalencias", {})) +
                           list(eqd.get("cargos_nuevos_no_en_headcount", {})) +
                           list(eqd.get("cargos_regularizados", {})) +
                           list(eqd.get("cargos_obsoletos_a_eliminar", {}))}

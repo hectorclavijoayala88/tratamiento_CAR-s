@@ -109,5 +109,13 @@
    "estado": "REGULARIZADO - consta en el head count de octubre 2026 con la denominacion de la matriz",
    "accion": "Ninguna. Accion correctiva cumplida."
   }
+ },
+ "hallazgos_documentales": {
+  "GE-SO-D29 - Seguridad y Ambiente": {
+   "matriz": "GE-SO-D29",
+   "tipo": "Codigo discrepante con QT9",
+   "estado": "El archivo consigna 'GE-SO-D1' en la celda del codigo, mientras el vigente en QT9 es GE-SO-D29",
+   "accion": "Corregir el codigo en el encabezado de la matriz para que coincida con el registrado en QT9"
+  }
  }
 }
