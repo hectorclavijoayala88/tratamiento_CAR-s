@@ -14,10 +14,12 @@
    "nota": "Misma funcion, denominacion en masculino/ocupacional"
   },
   "GERENTE TECNOLOGICO": {
-   "cargo_hc": "REGIONAL IT  MANAGER",
+   "cargo_hc": [
+    "REGIONAL IT  MANAGER"
+   ],
    "area_hc": "IT&FIN",
    "matriz": "GE-SO-IT-D1",
-   "nota": "Mismo puesto, denominacion distinta"
+   "nota": "Mismo puesto. RESUELTO: la version de GE-SO-IT-D1 de diciembre 2026 ya denomina al bloque 'Regional IT Manager', igual que el head count. La equivalencia se conserva solo por trazabilidad de las versiones anteriores de la matriz."
   },
   "ANALISTA DE DESARROLLO Y SISTEMA": {
    "cargo_hc": "ASISTENTE DE DESARROLLO DE SISTEMA",

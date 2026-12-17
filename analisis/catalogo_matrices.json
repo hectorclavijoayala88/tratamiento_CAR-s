@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-10-22",
+ "actualizado": "2026-12-17",
  "matrices": [
   {
    "codigo": "GE-SO-FI-D1",
@@ -74,15 +74,16 @@
   },
   {
    "codigo": "GE-SO-IT-D1",
-   "proceso": "Help Desk",
+   "proceso": "IT",
    "puestos": {
     "Help Desk": 10,
     "Desarrollador JR": 6,
-    "Gerente tecnologico": 6,
-    "Analista de desarrollo y sistema": 5
+    "Regional IT Manager": 6,
+    "Analista de desarrollo y sistema": 5,
+    "Jefe de Desarrollo de Aplicaciones": 7
    },
-   "filas_datos": 27,
-   "archivo": "7794a690-GE-SO-IT-D1_-_IT.xlsx"
+   "filas_datos": 34,
+   "archivo": "1c3d6e98-GE-SO-IT-D1_-_IT.xlsx"
   },
   {
    "codigo": "GE-SO-CI-D1",

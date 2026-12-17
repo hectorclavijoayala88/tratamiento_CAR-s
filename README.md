@@ -178,10 +178,10 @@ alimentan la hoja de observaciones.
 
 ## Estado del último corte
 
-Head count de octubre de 2026:
+Head count de noviembre de 2026:
 
-- **59 de 71 cargos** analizados (83%)
-- **87 de 99 personas** cubiertas (88%)
+- **58 de 68 cargos** analizados (85%)
+- **85 de 96 personas** cubiertas (89%)
 - **18 matrices** procesadas
 - Áreas conformes: ESG/Lab, Engicore, QSE & Operational Excellence
 
