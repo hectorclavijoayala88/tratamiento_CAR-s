@@ -12,7 +12,7 @@
     "Coordinador de Tesoreria": 6
    },
    "filas_datos": 34,
-   "archivo": "109ebe9e-GE-SO-FI-D1_-_Finanzas.xlsx"
+   "archivo": "1e17a2a7-GE-SO-FI-D1_-_Finanzas.xlsx"
   },
   {
    "codigo": "GE-SO-BL-D1",
@@ -22,7 +22,7 @@
     "Técnico de Laboratorio": 9
    },
    "filas_datos": 18,
-   "archivo": "1e595cdb-GE-SO-BL-D1_-_Matriz_Laboratorio.xlsx"
+   "archivo": "5460b49f-GE-SO-BL-D1_-_Laboratorio.xlsx"
   },
   {
    "codigo": "GE-SO-PO-D1",
@@ -34,7 +34,7 @@
     "Analista de Supply Chain": 6
    },
    "filas_datos": 31,
-   "archivo": "1fa9982d-GE-SO-PO-D1_-_Planificaci_n_y_Log_stica.xlsx"
+   "archivo": "a9e1fd0c-GE-SO-PO-D1_-_Planificaci_n_y_Log_stica.xlsx"
   },
   {
    "codigo": "GE-SO-CC-D1",
@@ -46,7 +46,7 @@
     "Técnico de calidad": 58
    },
    "filas_datos": 195,
-   "archivo": "217d3787-GE-SO-CC-D1_-_Calidad.xlsx"
+   "archivo": "2f102a48-GE-SO-CC-D1_-_Calidad.xlsx"
   },
   {
    "codigo": "GE-SO-MA-D1",
@@ -59,7 +59,7 @@
     "Auxiliar administrativo": 35
    },
    "filas_datos": 156,
-   "archivo": "271a4bea-GE-SO-MA-D1_-_Mantenimiento.xlsx"
+   "archivo": "b3eba03e-GE-SO-MA-D1_-_Mantenimiento.xlsx"
   },
   {
    "codigo": "GE-SO-CE-D1",
@@ -70,7 +70,7 @@
     "Especialista de Certificaciones": 19
    },
    "filas_datos": 61,
-   "archivo": "5e1ba2e8-GE-SO-CE-D1_-_Certificaciones.xlsx"
+   "archivo": "edfe938a-GE-SO-CE-D1_-_Certificaciones.xlsx"
   },
   {
    "codigo": "GE-SO-IT-D1",
@@ -83,7 +83,7 @@
     "Jefe de Desarrollo de Aplicaciones": 7
    },
    "filas_datos": 34,
-   "archivo": "1c3d6e98-GE-SO-IT-D1_-_IT.xlsx"
+   "archivo": "b2a57539-GE-SO-IT-D1_-_IT.xlsx"
   },
   {
    "codigo": "GE-SO-CI-D1",
@@ -93,7 +93,7 @@
     "Analista de Inventario": 10
    },
    "filas_datos": 24,
-   "archivo": "7d905433-GE-SO-CI-D1_-_Control_de_Inventarios.xlsx"
+   "archivo": "d321cb2d-GE-SO-CI-D1_-_Control_de_Inventarios.xlsx"
   },
   {
    "codigo": "GE-SO-LE-D1",
@@ -104,7 +104,7 @@
     "Coordinador/a de Asuntos Legales": 10
    },
    "filas_datos": 31,
-   "archivo": "904e5c44-GE-SO-LE-D1_-_Legal.xlsx"
+   "archivo": "1cf088c3-GE-SO-LE-D1_-_Legal.xlsx"
   },
   {
    "codigo": "GE-SO-PY-D1",
@@ -115,7 +115,7 @@
     "Analista de Proyectos": 16
    },
    "filas_datos": 51,
-   "archivo": "933cde5a-GE-SO-PY-D1_-_Proyectos.xlsx"
+   "archivo": "1a1f4a1a-GE-SO-PY-D1_-_Proyectos.xlsx"
   },
   {
    "codigo": "GE-SO-SC-D1",
@@ -126,7 +126,7 @@
     "Jefe de Compras": 13
    },
    "filas_datos": 40,
-   "archivo": "9c752964-GE-SO-SC-D1_-_Compras.xlsx"
+   "archivo": "7c907c8a-GE-SO-SC-D1_-_Compras.xlsx"
   },
   {
    "codigo": "GE-SO-EHS-D1",
@@ -152,7 +152,7 @@
     "ANALISTA DE DESARROLLO ORGANIZACIONAL": 42
    },
    "filas_datos": 339,
-   "archivo": "b206b7b5-GE-SO-TH-D1_-_RRHH.xlsx"
+   "archivo": "777e392c-GE-SO-TH-D1_-_RRHH.xlsx"
   },
   {
    "codigo": "GE-SO-SF-D1",
@@ -163,18 +163,18 @@
     "Auxiliar de servicios de salud": 11
    },
    "filas_datos": 39,
-   "archivo": "cf092d8f-GE-SO-SF-D1_-_Salud_ocupacional.xlsx"
+   "archivo": "8469614a-GE-SO-SF-D1_-_Salud_ocupacional.xlsx"
   },
   {
    "codigo": "GE-SO-PGS-D1",
-   "proceso": "Engicore",
+   "proceso": "Engicore - Diseño",
    "puestos": {
     "Jefe de Diseño e Ingenieria": 9,
-    "Ingeniero de Diseño e Ingenieria": 14,
-    "Analista de Diseño e Ingenieria": 9
+    "Ingeniero de Diseño": 11,
+    "Analista de Diseño e Ingeniería": 14
    },
-   "filas_datos": 32,
-   "archivo": "f4a8175b-GE-SO-PGS-D1_-_Engicore.xlsx"
+   "filas_datos": 34,
+   "archivo": "9976029a-GE-SO-PGS-D1_-_Engicore.xlsx"
   },
   {
    "codigo": "GE-SO-EO-D1",
@@ -183,7 +183,7 @@
     "Coordinador de Excelencia Operacional": 12
    },
    "filas_datos": 12,
-   "archivo": "6e2db6dc-GE-SO-EO-D1_-_Excelencia_Operacional.xlsx"
+   "archivo": "c1b214fe-GE-SO-EO-D1_-_Excelencia_Operacional.xlsx"
   },
   {
    "codigo": "GE-SO-RL-D35",
@@ -204,7 +204,7 @@
     "Supervisor de producción": 76
    },
    "filas_datos": 76,
-   "archivo": "92b21579-GE-SO-PD-D2_-_Supervisores_de_Producci_n.xlsx"
+   "archivo": "0277bb76-GE-SO-PD-D2_-_Supervisores_de_Producci_n.xlsx"
   }
  ]
 }
