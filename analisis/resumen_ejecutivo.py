@@ -25,6 +25,16 @@ brechas=[r for r in src["4. Brechas"].iter_rows(min_row=5,values_only=True) if r
 matrices=sum(1 for r in src["6. Trazabilidad"].iter_rows(min_row=5,values_only=True)
              if r and r[0] and r[0]!="TOTAL")
 eqd=json.load(open("analisis/equivalencias.json",encoding="utf-8"))
+_cat=json.load(open("analisis/catalogo_matrices.json",encoding="utf-8"))["matrices"]
+_vivos={p for m in _cat for p in m["puestos"]}
+def _nrm(x):
+    x=" ".join(str(x or "").strip().upper().split())
+    for a,b in zip("ÁÉÍÓÚÜÑ","AEIOUUN"): x=x.replace(a,b)
+    return x
+_vivos={_nrm(p) for p in _vivos}
+# una equivalencia sigue haciendo falta solo si su denominacion aun existe en alguna matriz
+_act=[k for k in eqd["equivalencias"] if _nrm(k) in _vivos]
+_res=[k for k in eqd["equivalencias"] if _nrm(k) not in _vivos]
 
 wb=openpyxl.Workbook(); ws=wb.active; ws.title="Resumen ejecutivo"
 ws.sheet_view.showGridLines=False
@@ -128,8 +138,15 @@ for k,v in sorted(eqd.get("cargos_regularizados",{}).items()):
     acc.append([k,"Cargo que solo existía en la matriz","CERRADA",v.get("estado","")])
 for k,v in sorted(eqd.get("cargos_obsoletos_a_eliminar",{}).items()):
     acc.append([k,"Cargo obsoleto en la matriz","ABIERTA",v.get("accion","")])
-acc.append([f"{len(eqd['equivalencias'])} equivalencias de denominación","Nomenclatura divergente","ABIERTA",
-            "Unificar las denominaciones de las matrices según el head count, como fuente única"])
+for k,v in sorted(eqd.get("hallazgos_documentales",{}).items()):
+    acc.append([k,v.get("tipo","Hallazgo documental"),"ABIERTA",v.get("accion","")])
+if _act:
+    acc.append([f"{len(_act)} equivalencias de denominación vigentes","Nomenclatura divergente","ABIERTA",
+                "Unificar las denominaciones de las matrices según el head count, como fuente única: "
+                + ", ".join(sorted(_act)[:4]) + (" …" if len(_act)>4 else "")])
+if _res:
+    acc.append([f"{len(_res)} denominaciones ya unificadas","Nomenclatura divergente","CERRADA",
+                "La matriz adoptó la denominación del head count: " + ", ".join(sorted(_res))])
 for i,a in enumerate(acc,4):
     for j,v in enumerate(a,1):
         cc=ws3.cell(i,j,v); cc.border=BOR; cc.font=F(10); cc.alignment=IZQ if j!=3 else CEN
