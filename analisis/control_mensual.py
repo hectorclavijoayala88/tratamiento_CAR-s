@@ -41,7 +41,8 @@ def cargar_cargos():
         sys.exit(f"ERROR: falta {CARGOS}, necesario para clasificar los cargos.")
     d = json.load(open(CARGOS, encoding="utf-8"))
     return ({norm(c) for c in d.get("administrativos", [])},
-            {norm(c) for c in d.get("operativos", [])})
+            {norm(c) for c in d.get("operativos", [])},
+            {norm(c): m for c, m in d.get("fuera_de_alcance", {}).items()})
 
 def norm(s):
     s = " ".join(str(s or "").strip().upper().split())
@@ -96,7 +97,7 @@ def localizar_base(path):
 def leer_headcount(path):
     ws, fila, idx = localizar_base(path)
     print(f"  Base nominal: hoja '{ws.title}', encabezados en fila {fila}")
-    ADMIN, OPER = cargar_cargos()
+    ADMIN, OPER, FUERA = cargar_cargos()
     G = lambda r, k: (str(r[idx[k]]).strip() if k in idx and r[idx[k]] is not None else "")
     total = incl = 0; motivos = Counter(); universo = []; sin_clasificar = defaultdict(Counter)
     for r in ws.iter_rows(min_row=fila + 1, values_only=True):
@@ -110,6 +111,8 @@ def leer_headcount(path):
         if "localidadP" in idx and norm(G(r, "localidadP")) in LOCALIDADP_EXCLUIDAS:
             motivos["Localidad principal High Point"] += 1; continue
         cn = norm(G(r, "cargo"))
+        if cn in FUERA:
+            motivos[f"Fuera del alcance: {FUERA[cn]}"] += 1; continue
         if cn in OPER:
             motivos["Cargo operativo (segun catalogo)"] += 1; continue
         if cn not in ADMIN:
@@ -246,10 +249,11 @@ def generar(universo, matrices, eqd, salida, cambios=None, sin_clasificar=None):
           ["3", "Alcance geográfico", "Se incluyen las localidades Quevedo y Samborondón. Santo Domingo queda fuera del alcance de este control."],
           ["4", "Exclusión por dependencia", "Se excluye al personal con Localidad Principal 'High Point'."],
           ["5", "Clasificación administrativo / operativo", "Se aplica el catálogo de cargos 'cargos_administrativos.json', validado cargo por cargo. NO se utiliza la columna de jerarquía del head count: desde el corte de octubre de 2026 esa columna llega desalineada respecto al cargo (jefaturas clasificadas como BC Workers y operarios como Top Management), por lo que no es apta para delimitar el universo."],
-          ["6", "Cargos sin clasificar", "Un cargo que no figure en el catálogo queda FUERA del universo y se reporta en la hoja 'Cargos por clasificar', para su incorporación explícita."],
-          ["7", "Cargos de frontera", "Se mantienen dentro del alcance Supervisor de Producción, Supervisor de Mantenimiento, Chofer, Aprendiz, Jefe de Bodega, Técnico de Inventario, Enfermera/o y Médico."],
-          ["8", "Unidad de análisis", "El cruce se realiza por el par ÁREA + CARGO, dado que existen cargos presentes en más de un área."],
-          ["9", "Normalización", "Se neutralizan mayúsculas, tildes, dobles espacios, terminaciones de género y errores de tipeo. Las equivalencias no evidentes están registradas en la hoja 5."]],
+          ["6", "Exclusiones por decisión de alcance", "Algunos cargos quedan fuera del universo por decisión expresa del responsable del SGSST, aunque sean administrativos. El catálogo de cargos registra cada uno con su motivo, en la sección 'fuera_de_alcance'."],
+          ["7", "Cargos sin clasificar", "Un cargo que no figure en el catálogo queda FUERA del universo y se reporta en la hoja 'Cargos por clasificar', para su incorporación explícita."],
+          ["8", "Cargos de frontera", "Se mantienen dentro del alcance Supervisor de Producción, Supervisor de Mantenimiento, Chofer, Aprendiz, Jefe de Bodega, Técnico de Inventario, Enfermera/o y Médico."],
+          ["9", "Unidad de análisis", "El cruce se realiza por el par ÁREA + CARGO, dado que existen cargos presentes en más de un área."],
+          ["10", "Normalización", "Se neutralizan mayúsculas, tildes, dobles espacios, terminaciones de género y errores de tipeo. Las equivalencias no evidentes están registradas en la hoja 5."]],
          [6, 30, 110])
 
     cub = Counter(); tot = Counter(); pt = Counter(); pc = Counter()

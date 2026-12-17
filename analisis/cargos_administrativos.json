@@ -1,5 +1,5 @@
 {
- "_doc": "Clasificacion de cargos para el control de cobertura IPERC. Reemplaza al filtro por jerarquia. Construido a partir del head count V1.1 (septiembre 2026), cuya columna de jerarquia es coherente. Un cargo que no figure en ninguna de las dos listas se reporta en la hoja 'Cargos por clasificar' y queda FUERA del universo hasta que se lo clasifique aqui.",
+ "_doc": "Clasificacion de cargos para el control de cobertura IPERC. Reemplaza al filtro por jerarquia. Construido a partir del head count V1.1 (septiembre 2026), cuya columna de jerarquia es coherente. Un cargo que no figure en ninguna de las dos listas se reporta en la hoja 'Cargos por clasificar' y queda FUERA del universo hasta que se lo clasifique aqui. La seccion 'fuera_de_alcance' recoge los cargos administrativos que quedan fuera del universo por decision expresa, con el motivo de cada uno: se excluyen por esa via y no como operativos, para que la razon conste tal cual.",
  "administrativos": [
   "ANALISTA DE CALIDAD",
   "ANALISTA DE CALIDAD DE MADERA",
@@ -26,7 +26,6 @@
   "AUXILIAR ADMINISTRATIVO",
   "AUXILIAR DE SERVICIOS DE SALUD",
   "BUSINESS PARTNER DE RECURSOS HUMANOS",
-  "CHOFER",
   "COORDINADOR CONTABLE",
   "COORDINADOR CONTABLE Y DE IMPUESTOS",
   "COORDINADOR DE ASUNTOS LEGALES",
@@ -132,5 +131,8 @@
   "TRABAJADOR FORESTAL",
   "TRABAJADOR FORESTAL DE VIVERO",
   "TRABAJADOR FORESTAL LIDER DE VIVERO"
- ]
+ ],
+ "fuera_de_alcance": {
+  "CHOFER": "Excluido del alcance por decision del responsable del SGSST; no se elaborara matriz IPERC para el puesto"
+ }
 }

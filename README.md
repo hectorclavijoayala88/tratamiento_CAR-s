@@ -113,6 +113,7 @@ Se excluye del head count:
 - Localidades distintas de Quevedo y Samborondón
 - Personal con Localidad Principal `High Point`
 - Cargos clasificados como operativos en `analisis/cargos_administrativos.json`
+- Cargos excluidos por decisión de alcance, en la sección `fuera_de_alcance` de ese mismo archivo
 
 El cruce se hace por el par **área + cargo**, ya que hay cargos presentes en más de un área.
 
@@ -154,9 +155,15 @@ Agrégalo a la lista que corresponda en `analisis/cargos_administrativos.json`:
 ```json
 {
   "administrativos": ["...", "CARGO NUEVO"],
-  "operativos": ["...", "OTRO CARGO"]
+  "operativos": ["...", "OTRO CARGO"],
+  "fuera_de_alcance": { "CARGO EXCLUIDO": "motivo de la exclusión" }
 }
 ```
+
+`fuera_de_alcance` es para los cargos administrativos que quedan fuera del universo
+por decisión expresa. Se excluyen por esa vía y no como operativos, para que el
+motivo conste tal cual en el detalle de exclusiones y no se lea como una
+clasificación técnica que no es.
 
 ## Equivalencias de denominación
 
@@ -180,8 +187,8 @@ alimentan la hoja de observaciones.
 
 Head count de noviembre de 2026:
 
-- **58 de 68 cargos** analizados (85%)
-- **85 de 96 personas** cubiertas (89%)
+- **58 de 67 cargos** analizados (87%)
+- **85 de 95 personas** cubiertas (89%)
 - **18 matrices** procesadas
 - Áreas conformes: ESG/Lab, Engicore, QSE & Operational Excellence
 
