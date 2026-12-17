@@ -111,7 +111,8 @@ Se excluye del head count:
 
 - Área `Silvicultura - Abastecimiento` (personal de campo)
 - Localidades distintas de Quevedo y Samborondón
-- Personal con Localidad Principal `High Point`
+- Personal cuya Localidad Principal es `High Point` o `Juárez`, aunque su localidad de
+  registro esté dentro del alcance: depende de otra sede
 - Cargos clasificados como operativos en `analisis/cargos_administrativos.json`
 - Cargos excluidos por decisión de alcance, en la sección `fuera_de_alcance` de ese mismo archivo
 
@@ -187,8 +188,8 @@ alimentan la hoja de observaciones.
 
 Head count de noviembre de 2026:
 
-- **58 de 67 cargos** analizados (87%)
-- **85 de 95 personas** cubiertas (89%)
+- **58 de 66 cargos** analizados (88%)
+- **85 de 94 personas** cubiertas (90%)
 - **18 matrices** procesadas
 - Áreas conformes: ESG/Lab, Engicore, QSE & Operational Excellence
 

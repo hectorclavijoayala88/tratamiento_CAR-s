@@ -27,7 +27,7 @@ SNAP = os.path.join(BASE, "snapshots")
 # ───────────────────────── criterios del universo ─────────────────────────
 AREAS_EXCLUIDAS       = {"SILVICULTURA - ABASTECIMIENTO"}
 LOCALIDADES_INCLUIDAS = {"QUEVEDO", "SAMBORONDON"}
-LOCALIDADP_EXCLUIDAS  = {"HIGH POINT"}
+LOCALIDADP_EXCLUIDAS  = {"HIGH POINT", "JUAREZ"}
 CARGOS = os.path.join(BASE, "cargos_administrativos.json")
 
 def cargar_cargos():
@@ -109,7 +109,7 @@ def leer_headcount(path):
         if "localidad" in idx and norm(G(r, "localidad")) not in LOCALIDADES_INCLUIDAS:
             motivos["Localidad fuera de alcance"] += 1; continue
         if "localidadP" in idx and norm(G(r, "localidadP")) in LOCALIDADP_EXCLUIDAS:
-            motivos["Localidad principal High Point"] += 1; continue
+            motivos[f"Localidad principal fuera del alcance ({G(r, 'localidadP')})"] += 1; continue
         cn = norm(G(r, "cargo"))
         if cn in FUERA:
             motivos[f"Fuera del alcance: {FUERA[cn]}"] += 1; continue
@@ -247,7 +247,7 @@ def generar(universo, matrices, eqd, salida, cambios=None, sin_clasificar=None):
          [["1", "Fuente del head count", "Base nominal del head count del mes. La hoja se localiza automáticamente por sus encabezados; no se requiere tabla dinámica."],
           ["2", "Exclusión por área", "Se excluye el área 'Silvicultura - Abastecimiento' (personal de campo)."],
           ["3", "Alcance geográfico", "Se incluyen las localidades Quevedo y Samborondón. Santo Domingo queda fuera del alcance de este control."],
-          ["4", "Exclusión por dependencia", "Se excluye al personal con Localidad Principal 'High Point'."],
+          ["4", "Exclusión por dependencia", "Se excluye al personal cuya Localidad Principal es 'High Point' o 'Juárez', aunque su localidad de registro esté dentro del alcance: corresponde a colaboradores que dependen de otra sede."],
           ["5", "Clasificación administrativo / operativo", "Se aplica el catálogo de cargos 'cargos_administrativos.json', validado cargo por cargo. NO se utiliza la columna de jerarquía del head count: desde el corte de octubre de 2026 esa columna llega desalineada respecto al cargo (jefaturas clasificadas como BC Workers y operarios como Top Management), por lo que no es apta para delimitar el universo."],
           ["6", "Exclusiones por decisión de alcance", "Algunos cargos quedan fuera del universo por decisión expresa del responsable del SGSST, aunque sean administrativos. El catálogo de cargos registra cada uno con su motivo, en la sección 'fuera_de_alcance'."],
           ["7", "Cargos sin clasificar", "Un cargo que no figure en el catálogo queda FUERA del universo y se reporta en la hoja 'Cargos por clasificar', para su incorporación explícita."],
